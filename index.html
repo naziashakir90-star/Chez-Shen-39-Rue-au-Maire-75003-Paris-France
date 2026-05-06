@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chez Shen – Authentic Mandarin Restaurant Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,200;0,300;0,400;1,200;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:        #8b0000;
+    --red-bright: #c0392b;
+    --red-light:  #e8453c;
+    --gold:       #c9973a;
+    --gold-light: #e8b84b;
+    --gold-pale:  #f5e6c0;
+    --black:      #0e0b09;
+    --ink:        #1a1410;
+    --charcoal:   #2d2620;
+    --warm-gray:  #6b6059;
+    --cream:      #faf6ef;
+    --cream-dark: #f0e8d8;
+    --white:      #fefdfb;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* ── CUSTOM SCROLLBAR ── */
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--gold);}
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.4rem 5rem;
+    transition:all 0.5s ease;
+  }
+  nav.scrolled{
+    background:rgba(14,11,9,0.96);
+    backdrop-filter:blur(12px);
+    padding:1rem 5rem;
+    box-shadow:0 1px 0 rgba(201,151,58,0.2);
+  }
+  .nav-logo{
+    font-family:'Noto Serif Display',serif;
+    font-size:1.6rem;font-weight:300;
+    color:var(--white);letter-spacing:0.08em;
+    text-decoration:none;
+  }
+  .nav-logo span{color:var(--gold-light);}
+  .nav-links{display:flex;gap:2.8rem;list-style:none;}
+  .nav-links a{
+    color:rgba(255,255,255,0.75);text-decoration:none;
+    font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;
+    font-weight:500;transition:color 0.3s;
+  }
+  .nav-links a:hover{color:var(--gold-light);}
+  .nav-reserve{
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    padding:0.6rem 1.6rem;
+    font-family:'DM Sans',sans-serif;
+    font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;
+    cursor:pointer;text-decoration:none;
+    transition:background 0.3s,color 0.3s;
+  }
+  .nav-reserve:hover{background:var(--gold);color:var(--black);}
+
+  /* ── HERO ── */
+  #hero{
+    height:100vh;min-height:700px;
+    position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(to bottom, rgba(14,11,9,0.7) 0%, rgba(14,11,9,0.45) 50%, rgba(139,0,0,0.3) 100%),
+      url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1800&q=80') center/cover no-repeat;
+  }
+  /* Chinese lattice overlay */
+  .hero-lattice{
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(201,151,58,0.04) 0px,rgba(201,151,58,0.04) 1px,transparent 1px,transparent 60px),
+      repeating-linear-gradient(90deg,rgba(201,151,58,0.04) 0px,rgba(201,151,58,0.04) 1px,transparent 1px,transparent 60px);
+    z-index:1;
+  }
+  /* Decorative circle frame */
+  .hero-frame{
+    position:absolute;
+    width:520px;height:520px;
+    border:1px solid rgba(201,151,58,0.2);
+    border-radius:50%;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    z-index:2;
+  }
+  .hero-frame::before{
+    content:'';position:absolute;inset:20px;
+    border:1px solid rgba(201,151,58,0.1);
+    border-radius:50%;
+  }
+  /* Corner ornaments */
+  .corner{position:absolute;width:80px;height:80px;z-index:2;}
+  .corner.tl{top:4rem;left:4rem;border-top:1px solid rgba(201,151,58,0.35);border-left:1px solid rgba(201,151,58,0.35);}
+  .corner.tr{top:4rem;right:4rem;border-top:1px solid rgba(201,151,58,0.35);border-right:1px solid rgba(201,151,58,0.35);}
+  .corner.bl{bottom:4rem;left:4rem;border-bottom:1px solid rgba(201,151,58,0.35);border-left:1px solid rgba(201,151,58,0.35);}
+  .corner.br{bottom:4rem;right:4rem;border-bottom:1px solid rgba(201,151,58,0.35);border-right:1px solid rgba(201,151,58,0.35);}
+
+  .hero-content{
+    position:relative;z-index:10;
+    text-align:center;padding:2rem;max-width:820px;
+  }
+  .hero-chinese{
+    font-family:'Noto Serif Display',serif;
+    font-size:clamp(1rem,3vw,1.4rem);
+    color:var(--gold-light);
+    letter-spacing:0.6em;
+    margin-bottom:1rem;
+    opacity:0;animation:fadeUp 1s 0.2s both;
+  }
+  .hero-title{
+    font-family:'Noto Serif Display',serif;
+    font-size:clamp(4.5rem,12vw,9rem);
+    font-weight:200;line-height:0.9;
+    color:var(--white);letter-spacing:0.02em;
+    opacity:0;animation:fadeUp 1s 0.4s both;
+  }
+  .hero-title em{font-style:italic;color:var(--gold-light);}
+  .hero-rule{
+    display:flex;align-items:center;justify-content:center;
+    gap:1rem;margin:1.8rem auto;
+    opacity:0;animation:fadeUp 1s 0.55s both;
+  }
+  .hero-rule-line{height:1px;width:80px;background:rgba(201,151,58,0.4);}
+  .hero-rule-diamond{
+    width:8px;height:8px;
+    background:var(--gold);
+    transform:rotate(45deg);
+    flex-shrink:0;
+  }
+  .hero-tagline{
+    font-size:1rem;color:rgba(255,255,255,0.7);
+    letter-spacing:0.1em;font-weight:300;
+    opacity:0;animation:fadeUp 1s 0.65s both;
+  }
+  .hero-ctas{
+    display:flex;gap:1.2rem;justify-content:center;
+    margin-top:2.5rem;flex-wrap:wrap;
+    opacity:0;animation:fadeUp 1s 0.8s both;
+  }
+  .btn-red{
+    background:var(--red);color:var(--white);
+    padding:0.95rem 2.6rem;border:none;cursor:pointer;
+    font-family:'DM Sans',sans-serif;
+    font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;
+    font-weight:500;text-decoration:none;
+    transition:background 0.3s,transform 0.2s;
+    position:relative;overflow:hidden;
+  }
+  .btn-red::before{
+    content:'';position:absolute;
+    top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+    transition:left 0.5s;
+  }
+  .btn-red:hover{background:var(--red-bright);transform:translateY(-2px);}
+  .btn-red:hover::before{left:100%;}
+  .btn-gold-outline{
+    background:transparent;color:var(--gold-light);
+    padding:0.95rem 2.6rem;
+    border:1px solid rgba(201,151,58,0.5);
+    font-family:'DM Sans',sans-serif;
+    font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;
+    font-weight:500;text-decoration:none;
+    transition:background 0.3s,border-color 0.3s;
+  }
+  .btn-gold-outline:hover{background:rgba(201,151,58,0.12);border-color:var(--gold-light);}
+
+  .hero-meta{
+    position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:1.5rem;z-index:10;
+    opacity:0;animation:fadeUp 1s 1s both;
+  }
+  .hero-meta span{
+    font-size:0.75rem;color:rgba(255,255,255,0.55);
+    letter-spacing:0.12em;
+  }
+  .hero-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0.5;}
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(35px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ── SECTION DEFAULTS ── */
+  section{padding:7rem 5rem;}
+  .label{
+    font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
+    color:var(--red-bright);font-weight:600;margin-bottom:0.8rem;
+    display:flex;align-items:center;gap:0.8rem;
+  }
+  .label::before{
+    content:'';display:block;width:24px;height:1px;background:var(--gold);
+  }
+  .sec-title{
+    font-family:'Noto Serif Display',serif;
+    font-size:clamp(2.4rem,5vw,4rem);
+    font-weight:200;line-height:1.05;
+    color:var(--ink);
+  }
+  .sec-title em{font-style:italic;color:var(--red);}
+  .gold-rule{
+    display:flex;align-items:center;gap:0.7rem;
+    margin:1.8rem 0 2.2rem;
+  }
+  .gold-rule-line{height:1px;width:50px;background:var(--gold);}
+  .gold-rule-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+  /* ── ABOUT ── */
+  #about{
+    background:var(--black);
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:7rem;align-items:center;padding:0;
+  }
+  .about-imgs{
+    position:relative;height:750px;overflow:hidden;
+  }
+  .about-img-main{
+    width:75%;height:100%;object-fit:cover;
+    display:block;margin-left:auto;
+  }
+  .about-img-side{
+    position:absolute;left:0;bottom:10%;
+    width:45%;aspect-ratio:3/4;
+    object-fit:cover;
+    border:4px solid var(--black);
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .about-seal{
+    position:absolute;top:8%;right:2%;
+    width:90px;height:90px;
+    border:1px solid rgba(201,151,58,0.4);
+    border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(14,11,9,0.8);
+  }
+  .about-seal .num{font-family:'Noto Serif Display',serif;font-size:1.8rem;font-weight:200;color:var(--gold-light);line-height:1;}
+  .about-seal .txt{font-size:0.52rem;letter-spacing:0.12em;color:rgba(255,255,255,0.5);text-transform:uppercase;text-align:center;padding:0 4px;}
+
+  .about-text{padding:7rem 5rem 7rem 0;}
+  .about-text .label{color:var(--gold-light);}
+  .about-text .label::before{background:var(--gold);}
+  .about-text .sec-title{color:var(--white);}
+  .about-text .sec-title em{color:var(--gold-light);}
+  .about-text p{
+    font-size:0.97rem;line-height:1.9;
+    color:rgba(255,255,255,0.58);
+    font-weight:300;margin-bottom:1.2rem;
+  }
+  .about-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1.5rem;margin-top:3rem;
+    padding-top:2.5rem;
+    border-top:1px solid rgba(201,151,58,0.15);
+  }
+  .stat{border-left:1px solid rgba(201,151,58,0.2);padding-left:1.2rem;}
+  .stat-n{
+    font-family:'Noto Serif Display',serif;
+    font-size:2.6rem;font-weight:200;color:var(--gold-light);
+    display:block;line-height:1;
+  }
+  .stat-l{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.4rem;}
+
+  /* ── MENU ── */
+  #menu{background:var(--cream);padding-bottom:5rem;}
+  .menu-header{text-align:center;max-width:550px;margin:0 auto 5rem;}
+  .menu-header .label{justify-content:center;}
+  .menu-header .gold-rule{justify-content:center;}
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:2px;max-width:1200px;margin:0 auto;
+  }
+  .menu-item{
+    position:relative;overflow:hidden;
+    background:var(--ink);
+    cursor:pointer;
+  }
+  .menu-item img{
+    width:100%;aspect-ratio:16/9;
+    object-fit:cover;display:block;
+    transition:transform 0.7s ease,filter 0.5s;
+    filter:brightness(0.6);
+  }
+  .menu-item:hover img{transform:scale(1.08);filter:brightness(0.4);}
+  .menu-item-body{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:2.5rem;
+    background:linear-gradient(to top, rgba(14,11,9,0.9) 0%, transparent 60%);
+    transition:background 0.4s;
+  }
+  .menu-item:hover .menu-item-body{
+    background:linear-gradient(to top, rgba(139,0,0,0.85) 0%, rgba(14,11,9,0.4) 100%);
+  }
+  .menu-item-tag{
+    font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--gold-light);margin-bottom:0.5rem;font-weight:600;
+  }
+  .menu-item h3{
+    font-family:'Noto Serif Display',serif;
+    font-size:1.8rem;font-weight:200;color:var(--white);margin-bottom:0.5rem;
+  }
+  .menu-item p{
+    font-size:0.82rem;color:rgba(255,255,255,0.65);
+    line-height:1.6;font-weight:300;
+    max-height:0;overflow:hidden;
+    transition:max-height 0.4s ease;
+  }
+  .menu-item:hover p{max-height:80px;}
+  .menu-price{
+    font-family:'Noto Serif Display',serif;
+    font-size:1.4rem;color:var(--gold-light);
+    margin-top:0.7rem;font-weight:300;
+  }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy{
+    background:var(--cream-dark);
+    position:relative;overflow:hidden;
+  }
+  #philosophy::before{
+    content:'囍';
+    position:absolute;right:-2rem;top:50%;transform:translateY(-50%);
+    font-size:25vw;color:rgba(139,0,0,0.04);
+    font-family:'Noto Serif Display',serif;
+    line-height:1;
+    pointer-events:none;
+  }
+  .phil-inner{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:6rem;align-items:center;
+    position:relative;z-index:1;
+    max-width:1200px;margin:0 auto;
+  }
+  .phil-cards{display:flex;flex-direction:column;gap:1.2rem;}
+  .phil-card{
+    display:flex;align-items:flex-start;gap:1.5rem;
+    padding:1.8rem;
+    background:var(--white);
+    border-left:3px solid transparent;
+    transition:border-color 0.3s,box-shadow 0.3s;
+  }
+  .phil-card:hover{border-color:var(--gold);box-shadow:0 15px 40px rgba(0,0,0,0.08);}
+  .phil-icon{font-size:1.6rem;flex-shrink:0;margin-top:0.2rem;}
+  .phil-card h4{
+    font-family:'Noto Serif Display',serif;
+    font-size:1.2rem;font-weight:300;color:var(--ink);
+    margin-bottom:0.4rem;
+  }
+  .phil-card p{font-size:0.84rem;color:var(--warm-gray);line-height:1.7;font-weight:300;}
+
+  /* ── GALLERY ── */
+  #gallery{background:var(--black);padding-bottom:0;}
+  #gallery .label{color:var(--gold-light);}
+  #gallery .label::before{background:var(--gold);}
+  #gallery .sec-title{color:var(--white);}
+  #gallery .sec-title em{color:var(--gold-light);}
+  .gallery-mosaic{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:repeat(2,240px);
+    gap:3px;margin-top:3rem;
+  }
+  .gm{overflow:hidden;}
+  .gm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s,filter 0.4s;}
+  .gm:hover img{transform:scale(1.1);filter:brightness(1.15);}
+  .gm1{grid-column:1/5;grid-row:1/2;}
+  .gm2{grid-column:5/9;grid-row:1/2;}
+  .gm3{grid-column:9/13;grid-row:1/3;}
+  .gm4{grid-column:1/4;grid-row:2/3;}
+  .gm5{grid-column:4/9;grid-row:2/3;}
+
+  /* ── REVIEWS ── */
+  #reviews{background:var(--ink);}
+  #reviews .label{color:var(--gold-light);}
+  #reviews .label::before{background:var(--gold);}
+  #reviews .sec-title{color:var(--white);}
+  #reviews .sec-title em{color:var(--gold-light);}
+  .reviews-layout{
+    display:grid;grid-template-columns:300px 1fr;
+    gap:5rem;align-items:start;margin-top:4rem;
+  }
+  .rating-panel{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(201,151,58,0.15);
+    padding:2.5rem;text-align:center;
+    position:sticky;top:7rem;
+  }
+  .big-star{font-size:4.5rem;font-family:'Noto Serif Display',serif;font-weight:200;color:var(--gold-light);line-height:1;}
+  .star-row{color:var(--gold);font-size:1.1rem;margin:0.5rem 0;}
+  .review-count{font-size:0.78rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;margin-bottom:1.8rem;}
+  .bar-item{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.5);}
+  .bar-bg{flex:1;height:4px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden;}
+  .bar-in{height:100%;border-radius:4px;background:var(--gold);}
+  .review-cards{display:flex;flex-direction:column;gap:1.5rem;}
+  .rev-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.06);
+    padding:2rem;
+    transition:border-color 0.3s;
+  }
+  .rev-card:hover{border-color:rgba(201,151,58,0.25);}
+  .rev-stars{color:var(--gold);font-size:0.85rem;margin-bottom:0.8rem;}
+  .rev-text{
+    font-size:0.9rem;color:rgba(255,255,255,0.6);
+    line-height:1.85;font-style:italic;font-weight:300;
+    margin-bottom:1.5rem;
+  }
+  .rev-author{display:flex;align-items:center;gap:0.9rem;}
+  .rev-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,151,58,0.2);}
+  .rev-name{font-size:0.85rem;font-weight:500;color:var(--cream);}
+  .rev-meta{font-size:0.72rem;color:rgba(255,255,255,0.3);}
+
+  /* ── CTA ── */
+  #cta{
+    background:
+      linear-gradient(135deg,rgba(139,0,0,0.92) 0%,rgba(14,11,9,0.96) 60%),
+      url('https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=1400&q=80') center/cover;
+    text-align:center;padding:8rem 5rem;
+  }
+  #cta .label{justify-content:center;color:var(--gold-light);}
+  #cta .label::before{background:var(--gold-light);}
+  #cta .sec-title{color:var(--white);margin-bottom:0;}
+  #cta .sec-title em{color:var(--gold-light);}
+  #cta p{max-width:480px;margin:1.5rem auto 3rem;color:rgba(255,255,255,0.6);font-size:0.97rem;line-height:1.8;font-weight:300;}
+  #cta .hero-ctas{justify-content:center;}
+
+  /* ── LOCATION ── */
+  #location{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;}
+  .loc-pane{padding:7rem 5rem;}
+  .loc-detail{display:flex;gap:1.2rem;margin-bottom:2rem;}
+  .loc-ic{
+    width:46px;height:46px;flex-shrink:0;
+    background:var(--cream-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;
+    border:1px solid rgba(201,151,58,0.15);
+  }
+  .loc-lbl{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:0.3rem;}
+  .loc-val{font-size:0.92rem;color:var(--ink);line-height:1.5;}
+  .map-pane iframe{width:100%;height:100%;min-height:500px;border:0;display:block;filter:sepia(15%);}
+
+  /* ── FOOTER ── */
+  footer{background:var(--black);padding:4rem 5rem;}
+  .footer-grid{
+    display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;
+    gap:3rem;max-width:1200px;margin:0 auto;
+  }
+  .foot-logo{
+    font-family:'Noto Serif Display',serif;
+    font-size:1.8rem;font-weight:200;
+    color:var(--white);margin-bottom:1rem;display:block;
+  }
+  .foot-logo em{font-style:italic;color:var(--gold-light);}
+  .foot-desc{font-size:0.84rem;color:rgba(255,255,255,0.4);line-height:1.75;max-width:260px;}
+  .socials{display:flex;gap:0.7rem;margin-top:1.5rem;}
+  .social{
+    width:34px;height:34px;
+    border:1px solid rgba(255,255,255,0.12);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.8rem;color:rgba(255,255,255,0.5);
+    text-decoration:none;transition:all 0.3s;
+  }
+  .social:hover{border-color:var(--gold);color:var(--gold-light);}
+  .foot-col h5{
+    font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;
+    color:var(--gold-light);margin-bottom:1.2rem;font-weight:600;
+  }
+  .foot-col ul{list-style:none;}
+  .foot-col li{margin-bottom:0.6rem;}
+  .foot-col a{
+    color:rgba(255,255,255,0.45);text-decoration:none;
+    font-size:0.83rem;transition:color 0.3s;
+  }
+  .foot-col a:hover{color:var(--gold-light);}
+  .footer-bottom{
+    max-width:1200px;margin:3rem auto 0;
+    padding-top:2rem;
+    border-top:1px solid rgba(255,255,255,0.06);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:0.75rem;color:rgba(255,255,255,0.25);
+  }
+  .footer-bottom a{color:rgba(201,151,58,0.5);text-decoration:none;}
+
+  /* ── REVEAL ── */
+  .r{opacity:0;transform:translateY(28px);transition:opacity 0.85s ease,transform 0.85s ease;}
+  .r.v{opacity:1;transform:translateY(0);}
+  .r.left{transform:translateX(-28px);}
+  .r.left.v{transform:translateX(0);}
+  .r.right{transform:translateX(28px);}
+  .r.right.v{transform:translateX(0);}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:960px){
+    nav{padding:1rem 2rem;}
+    nav.scrolled{padding:0.8rem 2rem;}
+    .nav-links,.nav-reserve{display:none;}
+    section{padding:4rem 2rem;}
+    #about,#location{grid-template-columns:1fr;}
+    .about-imgs{height:400px;}
+    .about-text{padding:3rem 2rem;}
+    .menu-grid{grid-template-columns:1fr;}
+    .phil-inner{grid-template-columns:1fr;}
+    .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .gm1,.gm2,.gm3,.gm4,.gm5{grid-column:auto;grid-row:auto;height:200px;}
+    .reviews-layout{grid-template-columns:1fr;}
+    .rating-panel{position:static;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-bottom{flex-direction:column;gap:0.8rem;text-align:center;}
+    .hero-frame{width:320px;height:320px;}
+    .corner{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Chez <em>Shen</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <a href="#cta" class="nav-reserve">Reserve</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lattice"></div>
+  <div class="hero-frame"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <div class="hero-content">
+    <p class="hero-chinese">正宗普通话美食</p>
+    <h1 class="hero-title">Chez <em>Shen</em></h1>
+    <div class="hero-rule">
+      <span class="hero-rule-line"></span>
+      <span class="hero-rule-diamond"></span>
+      <span class="hero-rule-line"></span>
+    </div>
+    <p class="hero-tagline">Authentic Mandarin Cuisine &nbsp;·&nbsp; Timeless Flavor</p>
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-red">Reserve a Table</a>
+      <a href="#menu" class="btn-gold-outline">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span>⭐ 4.2 Google Rating</span>
+    <span class="dot"></span>
+    <span>1,249 Reviews</span>
+    <span class="dot"></span>
+    <span>39 Rue au Maire · Paris</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-imgs r left">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=900&q=80" alt="Chinese cuisine" />
+    <img class="about-img-side" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Dumplings" />
+    <div class="about-seal">
+      <span class="num">15+</span>
+      <span class="txt">Years in Paris</span>
+    </div>
+  </div>
+  <div class="about-text r right">
+    <p class="label">Our Story</p>
+    <h2 class="sec-title">A Legacy of<br><em>Mandarin</em> Craft</h2>
+    <div class="gold-rule"><span class="gold-rule-line"></span><span class="gold-rule-diamond"></span></div>
+    <p>Chez Shen is a well-established Mandarin restaurant nestled in the historic 3rd arrondissement of Paris. Born from a passion for authentic Chinese culinary heritage, we have spent over fifteen years bringing the refined flavors of Northern China to the French capital.</p>
+    <p>Every dish tells a story — of ancient techniques, seasonal ingredients, and the unwavering belief that great food nourishes both body and soul. From our slow-braised specialties to the delicate folds of our handmade dumplings, precision and tradition guide every plate.</p>
+    <p>A destination for those who appreciate refined Chinese cuisine in an atmosphere of understated elegance.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <span class="stat-n">1,249</span>
+        <span class="stat-l">Google Reviews</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">4.2★</span>
+        <span class="stat-l">Avg. Rating</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">50+</span>
+        <span class="stat-l">Signature Dishes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header r">
+    <p class="label" style="justify-content:center;">Our Menu</p>
+    <h2 class="sec-title">Handcrafted with<br><em>Centuries</em> of Tradition</h2>
+    <div class="gold-rule" style="justify-content:center;"><span class="gold-rule-line"></span><span class="gold-rule-diamond"></span></div>
+  </div>
+  <div class="menu-grid r">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=900&q=80" alt="Dumplings" />
+      <div class="menu-item-body">
+        <p class="menu-item-tag">House Specialty</p>
+        <h3>Xiao Long Bao</h3>
+        <p>Delicate soup dumplings hand-pleated each morning, filled with seasoned pork and rich collagen broth.</p>
+        <span class="menu-price">€12.00</span>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1518492104633-130d0cc84637?w=900&q=80" alt="Peking Duck" />
+      <div class="menu-item-body">
+        <p class="menu-item-tag">Signature</p>
+        <h3>Peking Duck</h3>
+        <p>Twice-roasted Cantonese-style duck with paper-thin skin, served with mandarin pancakes and hoisin sauce.</p>
+        <span class="menu-price">€36.00</span>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=900&q=80" alt="Noodles" />
+      <div class="menu-item-body">
+        <p class="menu-item-tag">Classic</p>
+        <h3>Dan Dan Noodles</h3>
+        <p>Hand-pulled wheat noodles in sesame-chilli broth with crispy pork mince, bok choy and scallion oil.</p>
+        <span class="menu-price">€14.50</span>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=900&q=80" alt="Stir-fry" />
+      <div class="menu-item-body">
+        <p class="menu-item-tag">Wok Specialty</p>
+        <h3>Mapo Tofu</h3>
+        <p>Silken tofu and minced pork in a bold Sichuan sauce of doubanjiang, black beans and Sichuan peppercorn.</p>
+        <span class="menu-price">€16.00</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3.5rem;" class="r">
+    <a href="#" class="btn-red" style="display:inline-block;">Full Menu</a>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div class="r left">
+      <p class="label">The Philosophy</p>
+      <h2 class="sec-title">Where <em>Craft</em><br>Meets Culture</h2>
+      <div class="gold-rule"><span class="gold-rule-line"></span><span class="gold-rule-diamond"></span></div>
+      <p style="font-size:0.95rem;line-height:1.9;color:var(--warm-gray);font-weight:300;max-width:420px;">
+        At Chez Shen, we believe authentic cuisine is an act of cultural preservation. Every technique we employ — from slow-braising to wok hei — honors a tradition stretching back millennia. We source premium ingredients globally and locally to deliver dishes of extraordinary depth.
+      </p>
+    </div>
+    <div class="phil-cards r right">
+      <div class="phil-card">
+        <div class="phil-icon">🥟</div>
+        <div>
+          <h4>Handmade Daily</h4>
+          <p>Our dumplings, noodles and dim sum are crafted by hand each morning. No shortcuts, no frozen substitutes — only freshness.</p>
+        </div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-icon">🔥</div>
+        <div>
+          <h4>Wok Hei Mastery</h4>
+          <p>The elusive "breath of the wok" — that signature smoky sear — demands skill and extreme heat. Our chefs train for years to command it.</p>
+        </div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-icon">🫙</div>
+        <div>
+          <h4>Heritage Sauces</h4>
+          <p>Our house soy blends, black bean pastes and chilli oils are prepared in-house using century-old fermentation methods.</p>
+        </div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-icon">🌿</div>
+        <div>
+          <h4>Premium Provenance</h4>
+          <p>From Sichuan peppercorns to Shaoxing wine, every ingredient is sourced from specialist suppliers for uncompromised authenticity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding-bottom:0;">
+  <div style="max-width:1200px;margin:0 auto;" class="r">
+    <p class="label">Gallery</p>
+    <h2 class="sec-title">Feast Your <em>Eyes</em></h2>
+  </div>
+  <div class="gallery-mosaic r" style="margin-top:2.5rem;">
+    <div class="gm gm1">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80" alt="Restaurant interior" />
+    </div>
+    <div class="gm gm2">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&q=80" alt="Dumplings" />
+    </div>
+    <div class="gm gm3">
+      <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=800&q=80" alt="Table setting" />
+    </div>
+    <div class="gm gm4">
+      <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&q=80" alt="Wok cooking" />
+    </div>
+    <div class="gm gm5">
+      <img src="https://images.unsplash.com/photo-1518492104633-130d0cc84637?w=800&q=80" alt="Peking duck" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="label r">Guest Voices</p>
+    <h2 class="sec-title r">What Paris <em>Says</em></h2>
+    <div class="reviews-layout">
+      <div class="rating-panel r">
+        <div class="big-star">4.2</div>
+        <div class="star-row">★★★★☆</div>
+        <div class="review-count">1,249 Google Reviews</div>
+        <div>
+          <div class="bar-item"><span style="width:1.4rem;">5★</span><div class="bar-bg"><div class="bar-in" style="width:56%;"></div></div><span>698</span></div>
+          <div class="bar-item"><span style="width:1.4rem;">4★</span><div class="bar-bg"><div class="bar-in" style="width:25%;background:var(--red);"></div></div><span>318</span></div>
+          <div class="bar-item"><span style="width:1.4rem;">3★</span><div class="bar-bg"><div class="bar-in" style="width:9%;background:#888;"></div></div><span>107</span></div>
+          <div class="bar-item"><span style="width:1.4rem;">2★</span><div class="bar-bg"><div class="bar-in" style="width:3%;background:#555;"></div></div><span>39</span></div>
+          <div class="bar-item"><span style="width:1.4rem;">1★</span><div class="bar-bg"><div class="bar-in" style="width:7%;background:#333;"></div></div><span>87</span></div>
+        </div>
+        <a href="#cta" class="btn-red" style="display:block;margin-top:2rem;text-align:center;">Write a Review</a>
+      </div>
+      <div class="review-cards">
+        <div class="rev-card r">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"The Xiao Long Bao are simply extraordinary — the broth inside bursts with flavour and the skin is tissue-thin perfection. I've eaten dim sum all over the world and Chez Shen rivals the very best. The atmosphere is refined and service impeccable."</p>
+          <div class="rev-author">
+            <img class="rev-avatar" src="https://i.pravatar.cc/100?img=8" alt="Isabelle" />
+            <div>
+              <div class="rev-name">Isabelle D.</div>
+              <div class="rev-meta">April 2025 · Paris 3ème</div>
+            </div>
+          </div>
+        </div>
+        <div class="rev-card r">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"The Peking duck is worth every euro. Served tableside with warm pancakes — the crispy skin alone is a revelation. My partner and I come here for every anniversary. Nothing in Paris comes close for authentic Mandarin cuisine."</p>
+          <div class="rev-author">
+            <img class="rev-avatar" src="https://i.pravatar.cc/100?img=33" alt="Thomas" />
+            <div>
+              <div class="rev-name">Thomas K.</div>
+              <div class="rev-meta">March 2025 · Visitor from Berlin</div>
+            </div>
+          </div>
+        </div>
+        <div class="rev-card r">
+          <div class="rev-stars">★★★★☆</div>
+          <p class="rev-text">"Hidden gem in the Marais. The Dan Dan noodles had real depth — properly spicy with that numbing Sichuan tingle I crave. The décor feels genuinely cultural, not touristy. Staff were warm and knowledgeable about the dishes."</p>
+          <div class="rev-author">
+            <img class="rev-avatar" src="https://i.pravatar.cc/100?img=54" alt="Nadia" />
+            <div>
+              <div class="rev-name">Nadia L.</div>
+              <div class="rev-meta">February 2025 · Food Blogger</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="r">
+    <p class="label">Join Us Tonight</p>
+    <h2 class="sec-title">Reserve Your Table<br><em>at Chez Shen</em></h2>
+    <p>Whether you're celebrating a special occasion or simply craving the finest Mandarin cuisine in Paris, we look forward to welcoming you. Book your table and let us take you on a culinary journey to the heart of China.</p>
+    <div class="hero-ctas" style="justify-content:center;">
+      <a href="tel:+33140000000" class="btn-red">Reserve a Table</a>
+      <a href="#menu" class="btn-gold-outline">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" style="padding:0;">
+  <div class="loc-pane r">
+    <p class="label">Find Us</p>
+    <h2 class="sec-title">In the Heart of<br><em>Le Marais</em></h2>
+    <div class="gold-rule"><span class="gold-rule-line"></span><span class="gold-rule-diamond"></span></div>
+    <div class="loc-detail">
+      <div class="loc-ic">📍</div>
+      <div>
+        <p class="loc-lbl">Address</p>
+        <p class="loc-val">39 Rue au Maire<br>75003 Paris, France</p>
+      </div>
+    </div>
+    <div class="loc-detail">
+      <div class="loc-ic">🕐</div>
+      <div>
+        <p class="loc-lbl">Hours</p>
+        <p class="loc-val">Mon – Fri: 12:00 – 14:30 &amp; 19:00 – 22:30<br>Sat – Sun: 12:00 – 23:00</p>
+      </div>
+    </div>
+    <div class="loc-detail">
+      <div class="loc-ic">📞</div>
+      <div>
+        <p class="loc-lbl">Phone</p>
+        <p class="loc-val">+33 1 XX XX XX XX</p>
+      </div>
+    </div>
+    <div class="loc-detail">
+      <div class="loc-ic">✉️</div>
+      <div>
+        <p class="loc-lbl">Email</p>
+        <p class="loc-val">contact@chezshen-paris.fr</p>
+      </div>
+    </div>
+    <a href="https://www.google.com/maps/place/Chez+Shen/@48.8647222,2.3555556" target="_blank" class="btn-red" style="display:inline-block;margin-top:1rem;">Get Directions</a>
+  </div>
+  <div class="map-pane">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.2!2d2.355556!3d48.864722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e037afab4b5%3A0x1!2s39+Rue+au+Maire%2C+75003+Paris!5e0!3m2!1sen!2sfr!4v1680000000001"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Chez Shen Location">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="foot-logo">Chez <em>Shen</em></span>
+      <p class="foot-desc">Authentic Mandarin cuisine in the heart of Paris, where centuries of tradition meet contemporary French elegance.</p>
+      <div class="socials">
+        <a href="#" class="social">f</a>
+        <a href="#" class="social">in</a>
+        <a href="#" class="social">tw</a>
+        <a href="#" class="social">yt</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Visit</h5>
+      <ul>
+        <li><a href="#location">Directions</a></li>
+        <li><a href="#cta">Reservations</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">+33 1 XX XX XX XX</a></li>
+        <li><a href="#">contact@chezshen-paris.fr</a></li>
+        <li><a href="#">39 Rue au Maire</a></li>
+        <li><a href="#">75003 Paris, France</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Chez Shen Paris. All rights reserved.</span>
+    <span>Designed for authentic <a href="#">Mandarin excellence</a></span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 70);
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('v'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
